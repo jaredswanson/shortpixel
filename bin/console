@@ -9,7 +9,6 @@ require "shortpixel"
 
 # (If you use this, don't forget to add pry to your Gemfile!)
 require "pry"
-# Pry.start
 
 client = ShortPixel::Client.new(api_key: ENV.fetch("SHORTPIXEL_API_KEY", nil))
 
@@ -20,4 +19,4 @@ puts
 # pngs = [png1]
 # reducer = client.reducer.info(lossy: 1, urllist: pngs)
 
-binding.pry
+Pry.start(binding)
