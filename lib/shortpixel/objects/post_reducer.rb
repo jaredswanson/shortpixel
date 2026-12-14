@@ -1,5 +1,9 @@
+# frozen_string_literal: true
+
 module ShortPixel
-  class PostReducer < Object
+  PostReducer = Data.define(:results) do
+    def self.from_response(body)
+      new(results: Record.build(body))
+    end
   end
 end
-

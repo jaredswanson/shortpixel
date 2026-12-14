@@ -1,18 +1,19 @@
-require 'test_helper'
-require 'faraday'
-require 'pry'
+# frozen_string_literal: true
+
+require "test_helper"
+require "faraday"
 
 class ReducerResourceTest < Minitest::Test
   def test_call
     png = "https://fakeurl.com/fake-image.png"
     pngs = [png]
     body = { lossy: 1, urllist: pngs }
-    api_key = 'fake_key'
+    api_key = "fake_key"
     request_body = body.merge(key: api_key).to_json
 
     stub = Faraday::Adapter::Test::Stubs.new do |stub|
-      stub.post('https://api.shortpixel.com/v2/reducer.php', request_body) do |env|
-        [200, {"Content-Type" => "application/json"}, File.read('test/fixtures/reducer/call.json').to_json]
+      stub.post("https://api.shortpixel.com/v2/reducer.php", request_body) do |_env|
+        [200, { "Content-Type" => "application/json" }, File.read("test/fixtures/reducer/call.json")]
       end
     end
 
@@ -25,10 +26,10 @@ class ReducerResourceTest < Minitest::Test
     results = queue.results
     assert_kind_of Array, results
     first_result = queue.results.first
-    assert_kind_of OpenStruct, first_result
+    assert_kind_of Data, first_result
     assert_kind_of String, first_result.original_url
     status = first_result.status
-    assert_kind_of OpenStruct, status
+    assert_kind_of Data, status
     assert_kind_of String, status.code
     assert_kind_of String, status.message
   end

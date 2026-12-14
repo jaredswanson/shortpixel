@@ -12,7 +12,7 @@ Gem::Specification.new do |spec|
   spec.description   = "Ruby bindings for ShortPixel Api. ShortPixel Api docs can be found here: https://shortpixel.com/api-docs"
   spec.homepage      = "https://github.com/jaredswanson/shortpixel"
   spec.license       = "MIT"
-  spec.required_ruby_version = ">= 2.4.0"
+  spec.required_ruby_version = ">= 3.2"
 
   # spec.metadata["allowed_push_host"] = "TODO: Set to 'https://mygemserver.com'"
 
@@ -37,7 +37,6 @@ Gem::Specification.new do |spec|
   # For more information and examples about making a new gem, checkout our
   # guide at: https://bundler.io/guides/creating_gem.html
 
-  spec.add_dependency "activesupport", "~> 6.1"
-  spec.add_dependency "faraday", "~> 1.8"
-  spec.add_dependency "faraday_middleware", "~> 1.1"
+  spec.add_dependency "faraday", "~> 2.0"
+  spec.metadata["rubygems_mfa_required"] = "true"
 end

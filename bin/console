@@ -11,7 +11,7 @@ require "shortpixel"
 require "pry"
 # Pry.start
 
-client = ShortPixel::Client.new(api_key: ENV["SHORTPIXEL_API_KEY"])
+client = ShortPixel::Client.new(api_key: ENV.fetch("SHORTPIXEL_API_KEY", nil))
 
 puts
 puts "'client' variable created as a ShortPixel::Client using ENV['SHORTPIXEL_API_KEY'] as the API key."
@@ -20,5 +20,4 @@ puts
 # pngs = [png1]
 # reducer = client.reducer.info(lossy: 1, urllist: pngs)
 
-require "irb"
-IRB.start(__FILE__)
+binding.pry

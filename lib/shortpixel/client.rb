@@ -1,13 +1,13 @@
+# frozen_string_literal: true
+
 # client.connection.post('reducer.php', {})
 
-require 'active_support/core_ext/hash'
-require 'faraday'
-require 'faraday_middleware'
-require 'json'
+require "faraday"
+require "json"
 
 module ShortPixel
   class Client
-    BASE_URL = 'https://api.shortpixel.com/v2/'
+    BASE_URL = "https://api.shortpixel.com/v2/"
 
     attr_reader :api_key, :adapter
 
@@ -34,9 +34,6 @@ module ShortPixel
       @connection ||= Faraday.new do |conn|
         conn.url_prefix = BASE_URL
         conn.request :json
-
-        conn.response :json, content_type: "application/json"
-
         conn.adapter adapter, @stubs
       end
     end
