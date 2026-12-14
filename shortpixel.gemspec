@@ -12,7 +12,7 @@ Gem::Specification.new do |spec|
   spec.description   = "Ruby bindings for ShortPixel Api. ShortPixel Api docs can be found here: https://shortpixel.com/api-docs"
   spec.homepage      = "https://github.com/jaredswanson/shortpixel"
   spec.license       = "MIT"
-  spec.required_ruby_version = ">= 3.2"
+  spec.required_ruby_version = ">= 3.3"
 
   # spec.metadata["allowed_push_host"] = "TODO: Set to 'https://mygemserver.com'"
 
